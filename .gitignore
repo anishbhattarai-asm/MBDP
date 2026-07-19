@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+
+# rendered output and personal media
+media/
+renders/
+
+# blender/binary saves
+*.blend
+
+# windows shortcut
+*.lnk

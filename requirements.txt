@@ -1,0 +1,4 @@
+# AttractorH - stage 1 (math + base render)
+# Blender (stage 2) and DaVinci Resolve (stage 3) are separate installs.
+manim>=0.19,<0.21
+numpy>=1.26

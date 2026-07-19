@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AttractorH - DaVinci Resolve grade still (stage 3)
+  ==================================================
+  A single serial node carrying the cinematic-neon look as ASC CDL
+  (slope / offset / power / saturation), matching davinci/attractor_neon.cube.
+
+  How to use in DaVinci Resolve
+  -----------------------------
+  Gallery panel  ->  right-click  ->  Import  ->  select this file,
+  then right-click the imported still  ->  "Apply Grade" onto the clip.
+
+  If your Resolve build declines to import this still (the .drx binary
+  still format is version-specific), use either of the portable paths
+  that ship with this repo instead - both reproduce the same look:
+    * davinci/attractor_neon.cube   (Color page -> LUT, or clip 3D LUT)
+    * python davinci/grade.py       (Resolve scripting API, fully automated)
+
+  ASC CDL is a documented, portable interchange standard, so the numbers
+  below can also be read straight into any CDL-aware tool.
+-->
+<ColorDecisionList xmlns="urn:ASC:CDL:v1.01">
+  <Description>AttractorH cinematic neon grade - teal shadows, warm highs</Description>
+  <ColorDecision>
+    <ColorCorrection id="attractorh-neon-001">
+      <SOPNode>
+        <Description>filmic contrast + teal/orange split</Description>
+        <!-- slope = gain, offset = lift, power = gamma  (per R G B) -->
+        <Slope>1.060000 1.045000 0.980000</Slope>
+        <Offset>-0.008000 0.004000 0.022000</Offset>
+        <Power>1.080000 1.030000 0.960000</Power>
+      </SOPNode>
+      <SatNode>
+        <Saturation>1.180000</Saturation>
+      </SatNode>
+    </ColorCorrection>
+  </ColorDecision>
+</ColorDecisionList>
